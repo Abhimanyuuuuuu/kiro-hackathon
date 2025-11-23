@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mac OS X Jaguar Emulator - Verification Test</title>
+    <style>
+        body {
+            font-family: 'Lucida Grande', Arial, sans-serif;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #5a9fd4;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #5a9fd4;
+            margin-top: 30px;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .test-item {
+            padding: 10px;
+            margin: 8px 0;
+            border-left: 4px solid #ddd;
+            padding-left: 15px;
+        }
+        .test-item.pass {
+            border-left-color: #28ca42;
+            background: #f0fff0;
+        }
+        .test-item.fail {
+            border-left-color: #ff5f57;
+            background: #fff0f0;
+        }
+        .test-item.manual {
+            border-left-color: #ffbd2e;
+            background: #fffef0;
+        }
+        .status {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .pass .status { color: #28ca42; }
+        .fail .status { color: #ff5f57; }
+        .manual .status { color: #ffbd2e; }
+        .requirement {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        .instructions {
+            background: #e8f0ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .summary {
+            background: #5a9fd4;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>🍎 Mac OS X Jaguar Emulator - Verification Report</h1>
+    
+    <div class="instructions">
+        <strong>Testing Instructions:</strong>
+        <ol>
+            <li>Start the application: <code>npm start</code></li>
+            <li>Open the application in your browser (default: http://localhost:3000)</li>
+            <li>Follow the manual test steps below</li>
+            <li>Check off each item as you verify it</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h2>1. Window Dragging Functionality</h2>
+        <div class="test-item manual">
+            <span class="status">[ ] MANUAL TEST</span>
+            <strong>Test window dragging by clicking and dragging title bars</strong>
+            <div class="requirement">Requirements: 6.1, 6.2, 6.3, 6.4, 6.5</div>
+            <ul>
+                <li>Click and hold on the Finder window title bar</li>
+                <li>Move the mouse while holding - window should follow cursor</li>
+                <li>Release mouse button - window should stay at new position</li>
+                <li>Text should not be selected during drag</li>
+                <li>Cursor should show "move" cursor over title bar</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Window Focus Management</h2>
+        <div class="test-item manual">
+            <span class="status">[ ] MANUAL TEST</span>
+            <strong>Test window focus by clicking different windows</strong>
+            <div class="requirement">Requirements: 7.1, 7.2, 7.3, 7.4, 7.5</div>
+            <ul>
+                <li>Click on the Finder window - title bar should show blue gradient</li>
+                <li>Title text should be dark (#333) when focused</li>
+                <li>Window should have clear visual distinction when focused</li>
+            </ul>
+        </div>
+        
+        <div class="test-item manual">
+            <span class="status">[ ] MANUAL TEST</span>
+            <strong>Test desktop unfocus by clicking desktop background</strong>
+            <div class="requirement">Requirements: 8.1, 8.2, 8.3, 8.4, 8.5</div>
+            <ul>
+                <li>Click on the blue desktop background (not on window)</li>
+                <li>Window title bar should change to gray gradient</li>
+                <li>Title text should become lighter (#888) when unfocused</li>
+                <li>Clicking window again should re-focus it</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Aqua Aesthetic Verification</h2>
+        <div class="test-item manual">
+            <span class="status">[ ] MANUAL TEST</span>
+            <strong>Verify Aqua aesthetic (gradients, colors, translucency)</strong>
+            <div class="requirement">Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3</div>
+            <ul>
+                <li><strong>Desktop:</strong> Blue gradient background (light to dark blue)</li>
+                <li><strong>MenuBar:</strong> Translucent dark background with blur effect</li>
+                <li><strong>Dock:</strong> Translucent white capsule with blur effect</li>
+                <li><strong>Window (focused):</strong> Blue-gray gradient title bar (#c5d5e8 to #8aa8c8)</li>
+                <li><strong>Window (unfocused):</strong> Gray gradient title bar (#e8e8e8 to #c8c8c8)</li>
+                <li><strong>Traffic Lights:</strong> Red (#ff5f57), Yellow (#ffbd2e), Green (#28ca42)</li>
+                <li><strong>Shadows:</strong> Soft shadows on windows and dock</li>
+                <li><strong>Border Radius:</strong> Rounded corners on windows (8px) and dock (20px)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. MenuBar Functionality</h2>
+        <div class="test-item manual">
+            <span class="status">[ ] MANUAL TEST</span>
+            <strong>Verify MenuBar clock updates every second</strong>
+            <div class="requirement">Requirements: 3.1, 3.2, 3.3, 3.4, 3.5</div>
+            <ul>
+                <li>Watch the clock in the top-right corner</li>
+                <li>Clock should update every second</li>
+                <li>Format should be: HH:MM AM/PM (e.g., "2:45 PM")</li>
+                <li>Apple logo should be visible on the left</li>
+                <li>Menu items (Finder, File, Edit) should be visible</li>
+                <li>System icons (battery, wifi) should be visible</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>5. Dock Functionality</h2>
+        <div class="test-item manual">
+            <span class="status">[ ] MANUAL TEST</span>
+            <strong>Verify Dock icon hover scaling effect</strong>
+            <div class="requirement">Requirements: 4.1, 4.2, 4.3, 4.4, 4.5</div>
+            <ul>
+                <li>Hover over each dock icon</li>
+                <li>Icon should scale up to 1.3x size smoothly</li>
+                <li>Transition should be smooth (0.2s ease)</li>
+                <li>Icon should return to normal size when mouse leaves</li>
+                <li>All 6 icons should be present: Finder, Safari, Mail, TextEdit, iTunes, System Prefs</li>
+                <li>Dock should be centered at bottom of screen</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>6. Window Components</h2>
+        <div class="test-item manual">
+            <span class="status">[ ] MANUAL TEST</span>
+            <strong>Check that traffic lights render correctly</strong>
+            <div class="requirement">Requirements: 5.1, 5.2, 5.3, 5.4, 5.5</div>
+            <ul>
+                <li>Three circular buttons should be visible on left side of title bar</li>
+                <li>Colors from left to right: Red, Yellow, Green</li>
+                <li>Each button should be 12px diameter</li>
+                <li>Buttons should have subtle shadow for depth</li>
+                <li>8px gap between buttons</li>
+            </ul>
+        </div>
+        
+        <div class="test-item manual">
+            <span class="status">[ ] MANUAL TEST</span>
+            <strong>Verify custom scrollbars (if content overflows)</strong>
+            <div class="requirement">Requirements: 2.4, 2.5</div>
+            <ul>
+                <li>If FinderApp content is scrollable, scrollbar should be custom styled</li>
+                <li>Scrollbar thumb should have blue gradient</li>
+                <li>Scrollbar should be 15px wide</li>
+                <li>Hover effect on scrollbar thumb</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>7. FinderApp Component</h2>
+        <div class="test-item manual">
+            <span class="status">[ ] MANUAL TEST</span>
+            <strong>Verify FinderApp displays directory list</strong>
+            <div class="requirement">Requirements: 9.1, 9.2, 9.3, 9.4, 9.5</div>
+            <ul>
+                <li>Finder window should display "Finder" as title</li>
+                <li>Left sidebar should show: Desktop, Documents, Applications</li>
+                <li>Main view should show 5 directories with folder icons:</li>
+                <li>📁 Applications</li>
+                <li>📁 Documents</li>
+                <li>📁 System</li>
+                <li>📁 Library</li>
+                <li>📁 Users</li>
+                <li>Sidebar should have gray background</li>
+                <li>Main view should have white background</li>
+                <li>Hover effects on list items</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>8. React Architecture</h2>
+        <div class="test-item manual">
+            <span class="status">[ ] MANUAL TEST</span>
+            <strong>Verify React implementation patterns</strong>
+            <div class="requirement">Requirements: 10.1, 10.2, 10.3, 10.4, 10.5</div>
+            <ul>
+                <li>All components use functional components (no class components)</li>
+                <li>State management uses React Hooks (useState, useEffect, useRef)</li>
+                <li>Each component has corresponding CSS Module file</li>
+                <li>App.js serves as root component managing global state</li>
+                <li>No console errors or warnings</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>9. Browser Compatibility</h2>
+        <div class="test-item manual">
+            <span class="status">[ ] MANUAL TEST</span>
+            <strong>Test in multiple browsers</strong>
+            <div class="requirement">Requirements: All</div>
+            <ul>
+                <li><strong>Chrome:</strong> Test all functionality</li>
+                <li><strong>Firefox:</strong> Test all functionality</li>
+                <li><strong>Safari:</strong> Test all functionality (if available)</li>
+                <li>Verify backdrop-filter works or has appropriate fallback</li>
+                <li>Verify all gradients render correctly</li>
+                <li>Verify drag functionality works in all browsers</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="summary">
+        <h2 style="color: white; margin-top: 0;">✅ Verification Summary</h2>
+        <p>Complete all manual tests above to verify the implementation meets all requirements.</p>
+        <p><strong>Total Test Categories:</strong> 9</p>
+        <p><strong>Requirements Covered:</strong> All (1.1-10.5)</p>
+    </div>
+
+    <div class="test-section">
+        <h2>Automated Code Verification</h2>
+        <p>The following aspects have been verified through code review:</p>
+        <ul>
+            <li>✅ React functional components used throughout</li>
+            <li>✅ React Hooks (useState, useEffect, useRef) implemented</li>
+            <li>✅ CSS Modules for all components</li>
+            <li>✅ Window drag logic with event listeners</li>
+            <li>✅ Focus management in App component</li>
+            <li>✅ Desktop click handler for unfocusing</li>
+            <li>✅ MenuBar clock with setInterval</li>
+            <li>✅ Dock hover effects in CSS</li>
+            <li>✅ Traffic lights rendering conditionally</li>
+            <li>✅ FinderApp directory list structure</li>
+            <li>✅ Aqua color palette in CSS</li>
+            <li>✅ Custom scrollbar styling</li>
+            <li>✅ Event propagation handling (stopPropagation)</li>
+            <li>✅ Cleanup functions in useEffect</li>
+        </ul>
+    </div>
+</body>
+</html>
